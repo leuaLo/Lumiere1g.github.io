@@ -1,0 +1,128 @@
+<section data-bs-version="5.1" class="header18" style="font-family:'Vollkorn', serif; position:relative; overflow:hidden; min-height:90vh;">
+  
+  <!-- Фоновое видео -->
+  <iframe src="https://www.youtube.com/embed/4WQTqOR55vk?autoplay=1&loop=1&playlist=4WQTqOR55vk&mute=1&controls=0&showinfo=0&autohide=1&playsinline=1" 
+          style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; filter: brightness(0.6);" 
+          frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+
+  <!-- Градиент и затемнение -->
+  <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(180deg, rgba(38,10,48,0.6) 0%, rgba(0,0,0,0.85) 100%); z-index:1;"></div>
+
+  <!-- Частицы/звёздочки -->
+  <canvas id="sparkCanvas" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:2;"></canvas>
+
+  <!-- Блестящие линии вокруг заголовка -->
+  <canvas id="glowLines" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:2;"></canvas>
+
+  <!-- Контент -->
+  <div class="container-fluid" style="position:relative; z-index:3; padding:80px 20px;">
+    <div class="row justify-content-center text-center text-white">
+      <div class="col-12 col-md-8">
+
+        <!-- Название -->
+        <h1 class="mbr-section-title mb-4" style="font-size:4rem; font-weight:900; letter-spacing:2px; animation: fadeInDown 1.2s; position:relative; text-shadow: 0 0 10px rgba(255,255,255,0.6), 0 0 20px rgba(255,255,255,0.3);">
+          ⭐ <i>Lumière</i> ⭐
+        </h1>
+
+        <!-- Подзаголовок -->
+        <h2 class="mbr-section-subtitle mb-5" style="font-size:2rem; font-weight:600; color:#f0e6f6; animation: fadeInUp 1.5s; text-shadow: 0 0 5px rgba(255,255,255,0.4);">
+          Преміум-агентство Digital-сесій із міжнародною аудиторією
+        </h2>
+
+        <!-- Иконки с текстом -->
+        <div class="features" style="display:flex; flex-direction:column; gap:20px; align-items:center; font-size:1.2rem; line-height:1.8; color:#e0d8f0;">
+          <div class="feature" style="display:flex; align-items:center; gap:10px; transition: transform 0.6s ease, text-shadow 0.6s ease;">
+            <span style="font-size:1.5rem; text-shadow: 0 0 5px #fff, 0 0 10px #a891f7;">🏢</span> Офіси: Харків, Кіровоград
+          </div>
+          <div class="feature" style="display:flex; align-items:center; gap:10px; transition: transform 0.6s ease, text-shadow 0.6s ease;">
+            <span style="font-size:1.5rem; text-shadow: 0 0 5px #fff, 0 0 10px #a891f7;">🌍</span> Віддалено по всьому світу
+          </div>
+          <div class="feature" style="display:flex; align-items:center; gap:10px; transition: transform 0.6s ease, text-shadow 0.6s ease;">
+            <span style="font-size:1.5rem; text-shadow: 0 0 5px #fff, 0 0 10px #a891f7;">💻</span> Повне забезпечення обладнанням
+          </div>
+          <div class="feature" style="display:flex; align-items:center; gap:10px; transition: transform 0.6s ease, text-shadow 0.6s ease;">
+            <span style="font-size:1.5rem; text-shadow: 0 0 5px #fff, 0 0 10px #a891f7;">💵</span> Стабільний дохід з першого місяця
+          </div>
+        </div>
+
+        <!-- Кнопка -->
+        <div class="mbr-section-btn mt-5">
+          <a href="#join" class="btn btn-outline-light" style="padding:15px 40px; font-size:1.1rem; font-weight:700; border-radius:50px; letter-spacing:1px; transition: all 0.3s ease, box-shadow 0.3s ease; text-shadow: 0 0 5px #fff;">
+            Приєднатися до команди
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes fadeInDown { 0% {opacity:0; transform:translateY(-50px);} 100% {opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp { 0% {opacity:0; transform:translateY(50px);} 100% {opacity:1; transform:translateY(0);} }
+
+/* Иконки и текст светятся при наведении */
+.feature:hover { 
+  transform: translateY(-8px); 
+  text-shadow: 0 0 10px #fff, 0 0 20px #a891f7;
+}
+
+/* Кнопка premium glow */
+.btn-outline-light:hover { 
+  box-shadow: 0 0 35px rgba(255,255,255,0.9), 0 0 50px rgba(168,145,247,0.7); 
+  background-color: rgba(255,255,255,0.05); 
+  color: #fff; 
+  text-shadow: 0 0 10px #fff;
+}
+</style>
+
+<script>
+const canvas = document.getElementById('sparkCanvas');
+const ctx = canvas.getContext('2d');
+const glow = document.getElementById('glowLines');
+const gctx = glow.getContext('2d');
+let w = canvas.width = glow.width = window.innerWidth;
+let h = canvas.height = glow.height = window.innerHeight;
+
+window.addEventListener('resize', () => { w=canvas.width=glow.width=window.innerWidth; h=canvas.height=glow.height=window.innerHeight; });
+
+let particles = [];
+for(let i=0;i<120;i++){
+  particles.push({x: Math.random()*w, y: Math.random()*h, r: Math.random()*2+1, dx: (Math.random()-0.5)*0.5, dy: (Math.random()-0.5)*0.5});
+}
+
+let mouse = {x: w/2, y: h/2};
+window.addEventListener('mousemove', e=>{ mouse.x=e.clientX; mouse.y=e.clientY; });
+
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  gctx.clearRect(0,0,w,h);
+
+  // частицы
+  for(let p of particles){
+    p.x += p.dx + (mouse.x - w/2)/200;
+    p.y += p.dy + (mouse.y - h/2)/200;
+    if(p.x<0) p.x=w; if(p.x>w) p.x=0;
+    if(p.y<0) p.y=h; if(p.y>h) p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.fill();
+  }
+
+  // блестящие линии вокруг заголовка
+  for(let i=0;i<60;i++){
+    let x = mouse.x + Math.random()*220-110;
+    let y = mouse.y + Math.random()*220-110;
+    gctx.beginPath();
+    gctx.moveTo(mouse.x, mouse.y);
+    gctx.lineTo(x,y);
+    gctx.strokeStyle = 'rgba(255,255,255,'+Math.random()*0.35+')';
+    gctx.lineWidth = Math.random()*1.5;
+    gctx.stroke();
+  }
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
